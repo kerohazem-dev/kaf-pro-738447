@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Kero AutoFill Pro | تعبئة إكسيل برو",
+  "short_name": "AutoFill Pro",
+  "version": "1.5.0",
+  "description": "ارفع ملفات إكسيل وعبّي مواقع كتير أوتوماتيك: تعليم الخانات بنقرة، تشغيل متوازي، إعادة محاولة، استئناف وتقرير بالفاشل. البيانات على جهازك بس.",
+  "action": {
+    "default_title": "Kero AutoFill Pro"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

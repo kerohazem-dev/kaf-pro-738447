@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Kero AutoFill Pro</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><img src="icons/48.png" alt=""><div><h1>Kero AutoFill Pro</h1><p>تعبئة مواقع كتير من إكسيل، أوتوماتيك وبدون أخطاء</p></div>
+<span id="licBadge" class="tag t-pending" style="cursor:pointer"></span><nav><button data-tab="data" class="on">① البيانات</button><button data-tab="sites">② المواقع</button><button data-tab="run">③ التشغيل</button></nav></header>
+<main>
+<section id="tab-data">
+  <div id="drop" class="drop"><b>اسحب ملفات إكسيل (xlsx) أو csv هنا</b><span>أو</span><label class="btn">اختيار ملفات<input id="fileIn" type="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.txt,.xls" hidden></label>
+  <small>أول صف = أسماء الأعمدة. عمود الروابط بيتعرف تلقائي. كل صفحة (Sheet) جدول لوحده.</small></div>
+  <div id="dataMsg"></div><div id="files"></div>
+</section>
+<section id="tab-sites" hidden>
+  <div class="bar"><button class="btn o" id="newSite">＋ موقع / صفحة جديدة</button><label class="btn s">استيراد بروفايلات<input id="impProf" type="file" accept=".json" hidden></label><button class="btn s" id="expProf">تصدير كل البروفايلات</button></div>
+  <p class="hint">كل موقع/صفحة له بروفايل مستقل: الخانات وربطها بأعمدة الإكسيل بتتحفظ لوحدها ومش بتأثر على غيرها. تقدر تغيّر الربط في أي وقت.</p>
+  <div id="newForm" class="card" hidden></div><div id="profiles"></div>
+</section>
+<section id="tab-run" hidden>
+  <div id="resumeBanner" class="card warn" hidden></div>
+  <div class="card"><h3>ملخص الخطة</h3><div id="planInfo"></div></div>
+  <div class="card"><h3>الإعدادات</h3><div class="grid" id="settings"></div></div>
+  <div class="bar"><button class="btn g" id="startBtn">▶ ابدأ التشغيل</button><button class="btn s" id="testBtn">🧪 تجربة أول صف (بدون إرسال)</button><button class="btn s" id="pauseBtn" hidden>⏸ إيقاف مؤقت</button><button class="btn r" id="stopBtn" hidden>⏹ إيقاف</button></div>
+  <div class="card" id="progress" hidden>
+    <div class="pbar"><i id="pfill"></i></div><div id="pstats"></div>
+    <div class="bar"><button class="btn o" id="repXlsx">📊 تقرير كامل (Excel)</button><button class="btn s" id="failXlsx">⬇ الفاشل بس (جاهز للإعادة)</button><button class="btn s" id="retryBtn">🔁 إعادة محاولة الفاشل</button><select id="flt"><option value="">كل الصفوف</option><option value="failed">الفاشل</option><option value="done">الناجح</option><option value="running">الشغال</option></select></div>
+    <div class="tw"><table id="logT"><thead><tr><th>#</th><th>الملف</th><th>الصف</th><th>الموقع</th><th>الحالة</th><th>محاولات</th><th>السبب</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+</main>
+<div id="lock" hidden><div class="mbox"><h2>🔒 تفعيل الإضافة</h2><p id="lockMsg" class="hint"></p><textarea id="codeIn" rows="4" placeholder="الصق كود التفعيل هنا" style="width:100%;background:#0b101c;color:#e8ecf4;border:1px solid #2a3558;border-radius:8px;padding:8px;direction:ltr;font-family:monospace"></textarea><div class="bar"><button class="btn g" id="codeGo">تفعيل</button><button class="btn s" id="codeX" hidden>إغلاق</button></div><div id="codeErr" class="bad"></div><small>الكود بيتحقق منه محلياً على جهازك بدون إنترنت، ومفيش أي بيانات بتتبعت لحد.</small></div></div>
+<div id="modal" hidden><div class="mbox"><button id="mx" class="btn s">إغلاق</button><pre id="mtxt"></pre></div></div>
+<script src="lib/license.js"></script><script src="lib/tables.js"></script><script src="lib/xlsxwrite.js"></script><script src="lib/engine.js"></script><script src="app.js"></script>
+</body></html>
